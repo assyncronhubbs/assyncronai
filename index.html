@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASSYNCRON AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#212121;color:#eee;font-family:Arial,sans-serif;display:flex;height:100vh}
+.sidebar{width:260px;background:#171717;padding:18px;display:flex;flex-direction:column}
+.logo{font-size:21px;font-weight:bold;margin:12px 0 30px}
+.new{background:#292929;border:1px solid #444;color:white;padding:13px;border-radius:9px;text-align:left;cursor:pointer}
+.history{margin-top:25px;color:#aaa;font-size:13px}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;padding:20px}
+.top{width:100%;font-size:17px;font-weight:bold}
+.welcome{margin:auto;text-align:center}
+.welcome h1{font-size:30px}
+.input-area{width:min(750px,95%);background:#303030;border:1px solid #555;border-radius:18px;padding:14px;display:flex;gap:10px;margin-bottom:25px}
+input{flex:1;background:transparent;border:0;outline:0;color:white;font-size:16px}
+.send{background:white;color:black;border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
+@media(max-width:650px){.sidebar{width:75px;padding:10px}.logo{font-size:12px}.new{font-size:0}.history{display:none}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">ASSYNCRON AI</div>
+<button class="new" onclick="newChat()">＋ Nova conversa</button>
+<div class="history">Conversas</div>
+</aside>
+<main class="main">
+<div class="top">ASSYNCRON AI</div>
+<div class="welcome" id="welcome">
+<h1>Como posso ajudar?</h1>
+<p>Sua inteligência artificial.</p>
+</div>
+<div class="input-area">
+<input id="message" placeholder="Pergunte alguma coisa...">
+<button class="send" onclick="sendMessage()">↑</button>
+</div>
+</main>
+<script>
+function sendMessage(){
+let input=document.getElementById('message');
+if(!input.value.trim())return;
+let welcome=document.getElementById('welcome');
+welcome.innerHTML='<h2>Você:</h2><p>'+input.value.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p><p>Em breve, a ASSYNCRON AI poderá responder aqui.</p>';
+input.value='';
+}
+function newChat(){
+document.getElementById('welcome').innerHTML='<h1>Como posso ajudar?</h1><p>Sua inteligência artificial.</p>';
+}
+</script>
+</body>
+</html>
